@@ -1,0 +1,379 @@
+
+:root {
+    --blue: rgb(199, 240, 253);
+}
+
+@font-face {
+    font-family: mali;
+    src: url("Mali-Regular.ttf");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: mali;
+    margin: 0;
+    background-image: linear-gradient(20deg, rgb(241, 248, 248) 50%, white 50%);
+    overflow-x: hidden;
+}
+
+header {
+    background-color: var(--blue);
+    padding: 10px 0 3px 0;
+    box-shadow: 0 2px 5px hsla(192, 37%, 58%, 0.774);
+    margin-bottom: 30px;
+    padding-inline: 20px;
+    display: flex;
+    gap: 5%;
+    justify-content: center;
+    align-items: center;
+}
+
+header img {
+    max-width: 100px;
+}
+
+footer {
+    background-color: var(--blue);
+    padding: 10px 0 10px 20px;
+    box-shadow: 0 -2px 5px hsla(192, 37%, 58%, 0.774);
+    margin-top: 30px;
+    height: auto;
+}
+
+#title {
+    font-size: 2.5em;
+    /* padding-left: 50px; */
+}
+
+.card img {
+    width: 100%;
+    padding: unset;
+}
+
+#container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 10px;
+    justify-content: center;
+}
+
+.card img {
+    border-radius: 18px 18px 0 0;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card {
+    border: 4px solid rgb(224, 243, 255);
+    border-radius: 20px 20px 8px  8px;
+    /* padding: 20px; */
+    max-width: 350px;
+    transition: all 0.5s cubic-bezier(0, 0.8, 0.5, 1);
+    box-shadow: 0 0 5px hsla(192, 42%, 42%, 0.774);
+    background-color: rgb(247, 247, 247);
+    outline: 1px solid transparent;
+    outline-offset: 30px;
+
+}
+
+.card .cardText {
+    padding-inline: 20px;
+}
+
+.pickCard p {
+    color: rgb(29, 29, 29);
+    text-indent: 2em;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0, 0.3, 0.5, 1);
+}
+
+.pickCard:hover p {
+    max-height: 300px;
+}
+
+
+
+.pickCard:nth-child(odd) {
+    rotate: -1deg;
+}
+.pickCard:nth-child(even) {
+    rotate: 1deg;
+}
+
+.pickCard:hover {
+    display: block;
+    rotate: 0deg;
+    scale: 1.1;
+    box-shadow: 5px 5px 5px hsla(0, 0%, 0%, 0.5);
+    background-color: white;
+    outline: 5px solid dodgerblue;
+    outline-offset: 0px;
+    z-index: 9;
+    cursor: pointer;
+}
+
+.pickCard:active {
+    scale: 0.95;
+    filter: brightness(0.8);
+}
+
+.pickCard::before {
+    content: "วิธิทำ";
+    display: inline-block;
+    font-weight: bold;
+    color: white;
+    font-size: 1.5em;
+    border-radius: 5px 5px 10px 10px;
+    position: absolute;
+    background-color: transparent;
+    color: transparent;
+    width: 100px;
+    height: 40px;
+    padding: 8px 0 0 15px;
+    z-index: 9;
+    bottom: 0;
+    left: 0;
+    transition: all 0.5s cubic-bezier(0, 0.8, 0.5, 1);
+}
+
+.pickCard:hover::before {
+    background-color: dodgerblue;
+    color: white;
+    bottom: -52px;
+}
+
+#cardShow {
+    position: absolute;
+    top: 50%;
+    left: 25%;
+    transform: translate(-50%, -50%) scale(1.2);
+    /* max-width: 800px; */
+    margin: 20px auto;
+    z-index: 20;
+    box-shadow: 0 10px 10px hsla(194, 25%, 24%, 0.904);
+    width: min(40%, 350px);
+}
+
+#cardShow::after {
+    content: "";
+    display: block;
+    clear: both;
+    position: relative;
+}
+
+#cardShow.hide {
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#infoBox {
+    z-index: 10;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(50%, 500px);
+    height: 100min-vh;
+    /* padding: 20px; */
+    background-color: var(--blue);
+    transition: all 0.8s ease-in-out;
+    border-radius: 0 0 0 20px;
+    padding-bottom: 50px;
+
+}
+
+#infoBox h1 {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2em;
+}
+
+#infoBox h2 {
+    margin-left: 20px;
+    border-left: 5px solid dodgerblue;
+    padding-left: 10px;
+}
+
+#infoBox ul {
+    margin-left: 10%;
+    font-size: 1.2em;
+}
+
+#infoBox ol {
+    margin-left: 5%;
+    font-size: 1.2em;
+}
+
+#infoBox li {
+    margin-bottom: 8px;
+}
+
+#infoBox.hide {
+    right: -500px;
+    opacity: 0;
+}
+
+
+#ingredList {
+    list-style: none;
+}
+
+li input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    transform: scale(1.2);
+    border-radius: 10px;
+}
+
+li input[type="checkbox"]:hover {
+    transform: scale(1.5);
+}
+
+
+#infoBox h2 {
+    margin-top: 30px;
+    margin-left: 20px;
+    font-size: 1.5em;
+}
+
+.fade-container {
+    position: relative;
+    display: inline-block;
+    overflow: hidden; 
+    width: 100%;
+}
+
+.fade-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    
+}
+
+/* Fade effect using a pseudo-element */
+.fade-container::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%; /* Adjust fade height */
+    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--blue) 100%);
+    pointer-events: none; /* Allow clicks through */
+}
+
+#closeBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--blue);
+    color: black;
+    border: none;
+    border-radius: 25%;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 10;
+    font-weight: bold;
+    transition: all 0.5s ease;
+    padding-top: 3px;
+    transform: scale(1.2);
+}
+
+#closeBtn:hover {
+    background-color: dodgerblue;
+    color: white;
+}
+
+#closeBtn:active {
+    transform: scale(1);
+    filter: brightness(0.8);
+}
+
+#blurBG {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.5s ease;
+}
+
+#blurBG.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#cutBG {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.3);
+    transition: all 0.5s ease;
+    z-index: 10;
+}
+
+#cutBG.hide {
+    height: 0%;
+    pointer-events: none;
+}
+
+a::after {
+    content: attr(href);
+    display: italic;
+}
+
+@media screen and (max-width: 700px) {
+    #title {
+        text-align: center;
+        padding-left: 0;
+    }
+    #cardShow {
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1.2);
+        width: 100%;
+    }
+    
+    #container {
+        flex-direction: column;
+        align-items: center;
+    }
+    #infoBox {
+        top: 90vh;
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+    }
+    #infoBox img {
+        border-radius: 20px 20px 0 0;
+    }
+
+    #closeBtn {
+        border-radius: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 0px;
+    }
+
+    #title {
+        margin-block: 0;
+    }
+}
